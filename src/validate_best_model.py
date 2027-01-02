@@ -1,9 +1,17 @@
 
+from pathlib import Path
 from ultralytics import YOLO
 
-model = YOLO(
+model_path = Path(
     r"C:\UAV_AI_Research\runs\detect\runs\visdrone\visdron_30ep_10pct-2\weights\best.pt"
 )
+
+print("Checkpoint path:", model_path)
+print("Checkpoint exists:", model_path.exists())
+
+model = YOLO(str(model_path))
+
+print("Loaded model checkpoint:", model.ckpt_path)
 
 metrics = model.val(
     data="data/processed/visdrone_yolo/visdrone.yaml",
